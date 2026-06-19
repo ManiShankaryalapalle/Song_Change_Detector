@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Song Change Alert</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="monitor" aria-labelledby="app-title">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Song Change Alert</p>
+            <h1 id="app-title">Listen for BPM changes</h1>
+          </div>
+          <div class="status-pill" id="status-pill">Idle</div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="meter-panel">
+            <div class="bpm-readout">
+              <span id="current-bpm">--</span>
+              <small>BPM</small>
+            </div>
+            <canvas id="level-canvas" width="680" height="220" aria-label="Live audio level"></canvas>
+            <div class="metric-row">
+              <div>
+                <span class="metric-label">Baseline</span>
+                <strong id="baseline-bpm">--</strong>
+              </div>
+              <div>
+                <span class="metric-label">Difference</span>
+                <strong id="bpm-delta">--</strong>
+              </div>
+              <div>
+                <span class="metric-label">Alert threshold</span>
+                <strong><span id="threshold-value">8</span> BPM</strong>
+              </div>
+            </div>
+          </div>
+
+          <aside class="controls" aria-label="Listening controls">
+            <button class="primary-button" id="play-button" type="button">
+              <span class="play-icon" aria-hidden="true"></span>
+              Press play
+            </button>
+
+            <label class="control-group" for="source-select">
+              <span>Audio source</span>
+              <select id="source-select">
+                <option value="display">Browser tab or system audio</option>
+                <option value="microphone">Microphone</option>
+              </select>
+            </label>
+
+            <label class="control-group" for="threshold-slider">
+              <span>BPM change threshold</span>
+              <input id="threshold-slider" type="range" min="3" max="30" value="8">
+            </label>
+
+            <label class="toggle-row">
+              <input id="notify-toggle" type="checkbox" checked>
+              <span>Show notification</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="sound-toggle" type="checkbox" checked>
+              <span>Play alert sound</span>
+            </label>
+          </aside>
+        </div>
+      </section>
+
+      <section class="flow" aria-label="Process flow">
+        <div class="flow-node start">Code running</div>
+        <div class="flow-node action active" id="step-play">Press play</div>
+        <div class="flow-node io" id="step-listen">Listen external audio</div>
+        <div class="flow-split">
+          <div class="flow-node action" id="step-analyze">Analyze song BPM</div>
+          <div class="flow-node decision" id="step-compare"><span>BPM changed?</span></div>
+        </div>
+        <div class="flow-node action" id="step-alert">Alert within 1s</div>
+        <div class="flow-node doc" id="step-notify">Show notification</div>
+        <div class="flow-node action" id="step-sound">Play alert sound</div>
+        <div class="flow-node start muted">Continue listening</div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
