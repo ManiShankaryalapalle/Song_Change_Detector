@@ -1,4 +1,4 @@
-# Song Change Alert
+# Song_Change_Detector
 
 A browser-based prototype that follows the flow in the sketch:
 
